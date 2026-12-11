@@ -34,54 +34,47 @@ def validar_texto(texto):
 def validar_sn(valor):
     return valor == "s" or valor == "n"
 
-def validar_tipo(): #REVISAR
-    for codigo in paquetes:
+def validar_tipo(valor, paquetes):
+    for valor in paquetes:
+        if valor == paquetes
         return True
     return False
 
-
-
 def cupos_tipo(paquetes, oferta, tipo):
-    for cupos in paquetes:
+    for tipo in paquetes:
+        
         
         total += cupos
 
 
-
 def busqueda_precio(paquetes, oferta, p_min, p_max):
-    resultado = []
+    resultados = []
     for codigo in paquetes:
-        if p_min <= oferta <= p_max >
-        resultado.appnd(codigo)
+        if p_min <= oferta [codigo][0] <= p_max and paquetes [codigo][1] > 0:
+            resultados.append()[codigo][0] == "--" + codigo()
     resultado
     if len (resultado == 0):
-
-    for resultado in resultado:
-        print resultado
+        print("No hay registro en ese rango")
+    for resultado for resultado in resultados:
+        print (resultados)
 
     if buscar_codigo:
-
-    
-
-def buscar_codigo(diccionario, codigo):
-    for codigo in paquetes:
+        paquetes[codigo][0]
         return True
     return False
 
-def actualizar_precio(oferta, codigo, nuevo_precio):
-    buscar.strip()
-    if codigo == True:
-        print("Precio actualizado.")
-        return True
     
+def buscar_codigo(diccionario, codigo):
+    for codigo in diccionario:
+        return True
+    return False
 
 
-
-
-
-
-
-
+def actualizar_precio(oferta, codigo, nuevo_precio):
+    if buscar_codigo(oferta, codigo):
+        oferta[codigo][oferta] = 0
+        return False
+    
 
 
 while True:
@@ -95,17 +88,19 @@ while True:
 
     opcion = leer_opcion()
     if opcion == 1:
-        "codigo"
+        paquetes = input("Ingrese el tipo de paquete ()").strip()
+
     elif opcion == 2:
         while True:
             try:
                 p_min = int(input("Ingrese monto mínimo: "))
                 p_max = int(input("Ingrese monto máximo: "))
-                if 0 <= p_min <= p_max
+                if 0 <= p_min <= p_max:
+                    break
                 print("Rango inválido.")
-                break
             except ValueError:
                 print("Debe ingresar un valor entero.")
+                busqueda_precio(paquetes, oferta, p_min, p_max)
     elif opcion == 3:
         while seguir == "s":
             codigo = input("codigo: ").strip().upper()
@@ -113,17 +108,16 @@ while True:
                 precio = int(input("Nuevo precio: "))
                 if precio <= 0:
                     print("inv")
-                elif actualizar_precio():
+                elif actualizar_precio(codigo, precio):
                     print
                 else:
                     print()
             except ValueError:
                 print("Ingrese un número entero.")
 
-                seguir = input("Actualizar otro: ").strip()
-                while not validar_sn():
-                    seguir = input("Ingrese (s/n): ")
-
+                seguir = input("Actualizar otro: ").strip().lower()
+                while not validar_sn(seguir):
+                    seguir = input("Ingrese (s/n): ").strip().lower()
     elif opcion == 4:
         codigo = input("código: ").strip().upper() #REVISAR
         if not validar_texto ("codigo") or buscar_codigo():
@@ -135,13 +129,15 @@ while True:
             print("Nombre inválido: ", nombre)
             continue
 
-        tipo = input("tipo: "). #REVISAR
-        if not validar_tipo ("tipo"):
-            print
+        tipo = input("tipo: ")
+        if tipo == "aventura" and tipo == 'relax' or 'cultural':
+            print("Ingrese aventura, relax o 'cultural.")
+            continue
 
         duracion_dias = int(input("Ingrese cantidad de días: "))
-        if not validar_duracion_dias("duracion_dias"): #generar def
-            print
+        if duracion_dias <= 0:
+            print("Ingrese valor mayor a 0.")
+            continue
 
         duracion_vuelo = input("Ingrese (s/n): ")
         if not validar_sn (duracion_vuelo):
@@ -159,24 +155,26 @@ while True:
             continue
 
         precio = int(input("Ingrese número mayor a cero: "))
-        if not 
+        if precio > 0:
+            print("Ingrese un número mayor a 0.")
+            continue
 
         cupos = int(input("Ingrese cantidad de cupos: "))
-
-    try:
-        precio = int(input("precio: "))
-        unidades = int(input("unidades: "))
-    except ValueError:
-        print("Debe ingresar un valor entero")
-    if precio <= precio or unidades < 0:
-        print("")
-        continue
-    actualizar_precio(oferta, codigo, nuevo_precio)
-
-    
-
+        try:
+            precio = int(input("precio: "))
+            cupos = int(input("cupos: "))
+        except ValueError:
+            print("Debe ingresar un valor entero")
+        if precio <= precio or cupos < 0:
+            print("")
+            continue
+        actualizar_precio(oferta, codigo, nuevo_precio)
     elif opcion == 5:
-        #código
+        codigo = input("Ingrese código: ").strip().upper()
+        if eliminar_registro(diccionario, codigo):
+            print("Registro eliminado")
+        else:
+            print("El código no existe.")        
     else:
-        print("Gracias por usar el programa.")
+        print("Programa finalizado.")
         break
